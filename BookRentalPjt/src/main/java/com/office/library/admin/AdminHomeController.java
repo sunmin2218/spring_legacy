@@ -14,7 +14,5 @@ public class AdminHomeController {
 		String nextPage = "admin/home";
 		
 		return nextPage;
-		
 	}
-	
 }
