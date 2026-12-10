@@ -3,15 +3,13 @@
 
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
     
-<link href="<c:url value='/resources/css/admin/create_account_form.css'/>" rel="stylesheet" type="text/css">
+<link href="<c:url value='/resources/css/admin/create_account_result.css'/>" rel="stylesheet" type="text/css">
 
 
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
-
-<jsp:include page="../include/create_account_form_js.jsp"></jsp:include>
 
 <jsp:include page="../../include/title.jsp" />
 
@@ -27,35 +25,9 @@
 	<section>
 		<div id="section_wrap">
 			<div class="word">
-				<h3>CREATE ACCOUNT FORM</h3>
+				<h3>CREATE ACCOUNT SUCCESS</h3>
 			</div>
-			
-			<div class="create_account_form">
-				<form 
-					action="<c:url value='/admin/member/createAccountConfirm'/>" 
-					method="POST" 
-					name="create_account_form">
-					
-					<input type="text" name="a_m_id" placeholder="INPUT ADMIN ID"> <br>
-					<input type="password" name="a_m_pw" placeholder="INPUT ADMIN PW"> <br>
-					<input type="password" name="a_m_pw_again" placeholder="INPUT ADMIN PW AGAIN"> <br>
-					<input type="text" name="a_m_name" placeholder="INPUT ADMIN NAME"> <br>
-					<select name="a_m_gender">
-						<option value="">SELECT ADMIN GENDER</option>
-						<option value="M">Man</option>
-						<option value="W">Woman</option>
-					</select>
-					<br>
-					<input type="text" name="a_m_part" placeholder="INPUT ADMIN PART"> <br>
-					<input type="text" name="a_m_position" placeholder="INPUT ADMIN POSITION"> <br>
-					<input type="email" name="a_m_part" placeholder="INPUT ADMIN EMAIL"> <br>
-					<input type="text" name="a_m_phone" placeholder="INPUT ADMIN PHONE"> <br>
-					
-					<input type="button" value="create account" onclick="createAccountForm();">
-					<input type="reset" value="reset">	
-				</form>
-			</div>
-			
+		 	
 			<div class="login">
 				<a href="<c:url value='/loginForm'/>">login</a>
 			</div>

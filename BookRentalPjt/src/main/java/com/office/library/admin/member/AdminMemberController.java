@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Controller
 @RequestMapping(value="/admin/member")
 public class AdminMemberController {
+	
 //	@Autowired
 	final private AdminMemberService adminMemberService;
 	
