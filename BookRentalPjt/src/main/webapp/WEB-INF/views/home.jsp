@@ -8,6 +8,7 @@
 <h1>
 	Hello world!  
 </h1>
+<a href="<c:url value='/admin/member/logoutConfirm'/>">home</a>
 
 <P>  The time on the server is ${serverTime}. </P>
 </body>

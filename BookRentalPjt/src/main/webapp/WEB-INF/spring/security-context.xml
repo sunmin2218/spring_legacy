@@ -7,6 +7,7 @@
        https://www.springframework.org/schema/beans/spring-beans.xsd">
        
 		<bean
-			id="bCryptPasswordEncorder"
-			class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncorder" />
+			id="bCryptPasswordEncoder"
+			class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder" />
+		
 </beans>
