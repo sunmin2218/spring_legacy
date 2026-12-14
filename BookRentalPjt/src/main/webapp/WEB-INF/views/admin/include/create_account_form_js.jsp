@@ -2,56 +2,34 @@
     pageEncoding="UTF-8"%>
 <script>
 	
-	function createAccountForm() {
-		console.log('createAccountForm()');
+	function findPasswordForm() {
+		console.log("findPasswordForm()");
 		
-		let form = document.create_account_form;
+		let form = document.find_password_form;
 		if (form.a_m_id.value === '') {
-			alert('INPUT ADMIN ID!!');
+			alert('Input Admin ID');
 			form.a_m_id.focus();
 			
-		} else if (form.a_m_pw.value === '') {
-			alert('INPUT ADMIN PW!!');
-			form.a_m_pw.focus();
-			
-		} else if (form.a_m_pw_again.value === '') {
-			alert('INPUT ADMIN PW AGAIN!!');
-			form.a_m_pw_again.focus();
-			
-		} else if (form.a_m_pw.value !== form.a_m_pw_again.value) {
-			alert('Please check your password again!!');
-			form.a_m_pw.value = '';
-			form.a_m_pw_again.value = '';
-			form.a_m_pw.focus();
-			
-		} else if (form.a_m_name.value === '') {
-			alert('INPUT ADMIN NAME!!');
+		} else if {
+			(form.a_m_name.value === '') {
+			alert('Input Admin NAME');
 			form.a_m_name.focus();
 			
-		} else if (form.a_m_gender.value === '') {
-			alert('SELECT ADMIN GENDER!!');
-			form.a_m_gender.focus();
-			
-		} else if (form.a_m_part.value === '') {
-			alert('INPUT ADMIN PART!!');
-			form.a_m_part.focus();
-			
-		} else if (form.a_m_position.value === '') {
-			alert('INPUT ADMIN POSITION!!');
-			form.a_m_position.focus();
-			
-		} else if (form.a_m_mail.value === '') {
-			alert('INPUT ADMIN MAIL!!');
+		} else if {
+			(form.a_m_mail.value === '') {
+			alert('Input Admin MAIL');
 			form.a_m_mail.focus();
+				
+		} 
 			
-		} else if (form.a_m_phone.value === '') {
-			alert('INPUT ADMIN PHONE!!');
-			form.a_m_phone.focus();
 			
-		} else {
-			form.submit();
 			
-		}
+			
+			
+			
+			
+			
+			
 		
 	}
 	

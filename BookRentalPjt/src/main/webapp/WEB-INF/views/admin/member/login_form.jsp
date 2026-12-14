@@ -45,7 +45,7 @@
 			
 			<div class="others">
 				<a href="<c:url value='/admin/member/findPasswordForm'/>">find password</a>
-				<a href="<c:url value='/admin/member/createAccountForm'/>">create</a>
+				<a href="<c:url value='/admin/member/createAccountForm'/>">create account</a>
 			</div>
 			
 		</div>

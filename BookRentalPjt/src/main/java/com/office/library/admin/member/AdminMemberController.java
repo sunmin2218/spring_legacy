@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 @RequestMapping(value="/admin/member")
@@ -110,17 +111,36 @@ public class AdminMemberController {
 	/*
 	 * 관리자목록
 	 */
+//	@GetMapping("/listupAdmin")
+//	public String listuipAdmin(Model model) {
+//		System.out.println(CLASS_NAME.concat("listupAdmin()"));
+//		
+//		String nextPage = "admin/member/listup_admins";
+//		
+//		List<AdminMemberDto> adminMemberDtos = adminMemberService.listupAdmin();
+//		
+//		model.addAttribute("adminMemberDtos", adminMemberDtos);
+//		
+//		return nextPage;
+//	}  
+	// 이건 모델을 이용하는 방식
+	// 아래는 ModelAndView 를 이용하는 방식
+	// Model : 서버에서 클라이언트로 데이터만 전송할 때
+	// ModelAndView : 서버에서 클라이언트로 데이터랑 뷰까지 담당할 때
+	
 	@GetMapping("/listupAdmin")
-	public String listuipAdmin(Model model) {
+	public ModelAndView listuipAdmin() {
 		System.out.println(CLASS_NAME.concat("listupAdmin()"));
 		
 		String nextPage = "admin/member/listup_admins";
 		
 		List<AdminMemberDto> adminMemberDtos = adminMemberService.listupAdmin();
 		
-		model.addAttribute("adminMemberDtos", adminMemberDtos);
+		ModelAndView modelAndView = new ModelAndView();
+		modelAndView.setViewName(nextPage);
+		modelAndView.addObject("adminMemberDtos", adminMemberDtos);
 		
-		return nextPage;
+		return modelAndView;
 	}
 	
 	@GetMapping("/setAdminApproval")
@@ -133,6 +153,97 @@ public class AdminMemberController {
 				
 		return nextPage;
 	}
+	
+	
+	/*
+	 * 계정 수정 양식
+	 */
+	@GetMapping("/modifyAccountForm")
+	public String modifyAccountForm(HttpSession session, Model model) {
+		System.out.println(CLASS_NAME.concat("modifyAccountForm()"));
+		
+		String nextPage = "admin/member/modify_account_form";
+		
+		Object object = session.getAttribute("signInedAdminMemberID");
+		
+		AdminMemberDto signInedAdminMemberDto = 
+				adminMemberService.modifyAccountForm(String.valueOf(object));
+		
+		model.addAttribute("signInedAdminMemberDto", signInedAdminMemberDto);
+		
+		return nextPage;
+	}
+	
+	@PostMapping("/modifyAccountConfirm")
+	public String modifyAccountConfirm(AdminMemberDto adminMemberDto) {
+		
+		System.out.println(CLASS_NAME.concat("modifyAccountForm()"));
+		
+		String nextPage = "admin/member/modify_account_ok";
+		
+		int result = adminMemberService.modifyAccountConfirm(adminMemberDto);
+		
+		if (result <= 0) {
+			nextPage = "admin/member/modify_account_ng";
+		}
+		
+		return nextPage;
+		
+	}
+	
+	
+	/*
+	 * 비밀번호 찾기
+	 */
+	@GetMapping("/findPasswordForm")
+	public String findPasswordForm() {
+		
+		System.out.println(CLASS_NAME.concat("findPasswordForm()"));
+		
+		String nextPage = "admin/member/find_password_form";
+		
+		return nextPage;
+	
+	}
+	
+	/*
+	 * 비밀번호 찾기 확인
+	 */
+	@PostMapping("/findPasswordConfirm")
+	public String findPasswordConfirm(AdminMemberDto adminMemberDto) {
+		System.out.println(CLASS_NAME.concat("findPasswordConfirm()"));
+		
+		String nextPage = "admin/member/find_password_ok";
+		
+		int result = adminMemberService.findPasswordConfirm(adminMemberDto);
+		
+		if (result <= 0) {
+			nextPage = "admin/member/find_password_ng";
+		}
+		
+		return nextPage;
+		
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	
