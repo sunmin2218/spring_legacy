@@ -14,7 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
-public class AdminMemberService {
+public class AdminMemberService implements IAdminMemberService {
 	
 	final private String CLASS_NAME = "[AdminMemberService] ";
 	
@@ -150,19 +150,14 @@ public class AdminMemberService {
 			if (result > 0) {
 				// 4. 사용자한테 새 비밀번호 메일 발송
 				sendNewPasswordByMail(authenticatedAdminMemberDto.getA_m_mail(), newPassword);
-				
+				return result;
 			}
-			
 			
 		}
 		
-		
-		
-		
-		
-		return 0;
-		
+		return result;	
 	}
+	
 	
 	// 비밀번호 생성기
 	private String createNewPassword() {
@@ -206,7 +201,7 @@ public class AdminMemberService {
 			@Override
 			public void prepare(MimeMessage mimeMessage) throws Exception {
 				final MimeMessageHelper mimeMessageHelper = new MimeMessageHelper(mimeMessage, true, "UTF-8");
-				mimeMessageHelper.setTo("nikecafe@naver.com");
+				mimeMessageHelper.setTo("sunmin2218@naver.com");
 //				mimeMessageHelper.setTo(toMailAddr);
 				mimeMessageHelper.setSubject("[한국 도서관] 새 비밀번호 안내입니다.");
 				mimeMessageHelper.setText("새 비밀번호 : " + newPassword, true);

@@ -33,7 +33,9 @@
 			
 			<div class="find_password_form">
 			
-				<form action="<c:url value='/admin/member/findPasswordConfirm' />" method="post" name="find_password_form">
+				<form action="<c:url value='/admin/member/findPasswordConfirm' />"
+					  method="post" 
+					  name="find_password_form">
 					
 					<input type="text" name="a_m_id" placeholder="Input admin ID"> <br>
 					<input type="text" name="a_m_name" placeholder="Input admin NAME"> <br>

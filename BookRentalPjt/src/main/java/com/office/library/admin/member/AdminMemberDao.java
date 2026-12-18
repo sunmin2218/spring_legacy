@@ -225,9 +225,10 @@ public class AdminMemberDao {
 	}
 
 	public AdminMemberDto selectAdminMemberByAMId(String a_m_id) {
-		System.out.println(CLASS_NAME.concat("seletAdminMemberByAMId()"));
+		System.out.println(CLASS_NAME.concat("selectAdminMemberByAMId()"));
 		
-		String sql = "select * from tbl_admin_member where a_m_id = ?";
+		String sql = "select * from tbl_admin_member where a_m_id = ? "
+					+ "AND a_m_approval > 0";
 		
 		List<AdminMemberDto> adminMemberDtos = new Vector<AdminMemberDto>();
 		
